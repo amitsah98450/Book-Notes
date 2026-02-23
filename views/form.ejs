@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body>
+    <%- include("partials/header.ejs")%>
+        <div class="outer-container">
+            <form action="/" method="GET">
+                <button class="back-btn"> <img src="/assets/arrow.png" alt="back arrow"
+                        style="width: 2.5rem; height:2.6rem;"></button>
+            </form>
+
+            <div class="add-a-book">
+                <h1 class="add-a-book-heading">Add a Book</h1>
+
+                <form action="/add" method="POST">
+                    <!-- Hidden input to store the Book ID for editing -->
+                    <input type="hidden" name="id" value="<%= locals.book.id || '' %>">
+                    <div class="first-line">
+                        <div class="one">
+                            <p>TITLE</p>
+                            <input type="text" placeholder="e.g. The Great Gatsby" name="title" required value="<%= locals.book.title || '' %>">
+                        </div>
+                        <div class="two">
+                            <p>AUTHOR</p>
+                            <input type="text" placeholder="e.g.F.Scott Fitzgerald" name="author" required value="<%= locals.book.author || '' %>">
+                        </div>
+                    </div>
+
+                    <div class="second-line">
+                        <div class="three">
+                            <p>ISBN(for cover art)</p>
+                            <input type="text" placeholder="e.g.9781612680194" name="isbn" required value="<%= locals.book.isbn || '' %>">
+                        </div>
+                        <div class="four">
+                            <p>DATE READ</p>
+                            <input type="date" placeholder="mm/dd/yyyy" required name="date read" value="<%= locals.book.read_date || '' %>">
+                        </div>
+
+                    </div>
+
+                    <div class="third-line">
+                        <div class="slider-wrapper">
+                            <p class="slider-label">RATING(1-10)</p>
+                        </div>
+                        <div class="slider-row">
+                            <input type="range" id="rating" min="0" max="10" step="1" value="<%= locals.book.rating || 5 %>" name="rating">
+                            <span class="slider-value" id="ratingValue"><%= locals.book.rating || 5 %></span>
+                        </div>
+                        
+                        
+                    </div>
+                    <div class="fouth-line">
+                        <p>MY NOTES</p>
+                        <textarea name="note" id="note" class="note" placeholder="What did you think? Key themes, quotes, takeways..."><%= locals.book.notes || '' %></textarea>
+                    </div>
+    
+                    <input type="submit" name="add to library" class="add-to-library-btn" value="Add to Library">
+                 </form>
+
+
+                </div>
+            </div>
+
+
+        </div>
+
+        
+
+        <%- include("partials/footer.ejs")%>
+
+        <script>
+            const slider = document.getElementById("rating");
+            const display = document.getElementById("ratingValue");
+            function updateSlider(){
+                const min = slider.min;
+                const max = slider.max;
+                const val = slider.value;
+                const pct = ((val-min)/(max-min))*100;
+
+                slider.style.background = `linear-gradient(to right, #c8922a ${pct}%, #555555 ${pct}%)`;
+                display.textContent = val;
+            }
+
+            slider.addEventListener('input', updateSlider);
+            updateSlider();
+        </script>
+</body>
+
+</html>

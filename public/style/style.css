@@ -1,0 +1,414 @@
+body{
+    margin:0;
+    padding:0;
+    font-family: "Roboto", sans-serif;
+    background-color: rgb(196, 196, 164);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: black;
+    color:white;
+    border-bottom: 4px solid rgb(209, 139, 8);;
+
+}
+
+.main-container {
+    flex: 1;
+}
+
+.add-book{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:2rem;
+}
+
+.title{
+    font-weight: 400;
+}
+
+.add-btn{
+    padding:0.8rem 1.2rem;
+    border-radius: 0.5rem;
+    background-color: rgb(209, 139, 8);
+    cursor:pointer;
+    font-size: 1rem;
+}
+
+.add-btn:hover{
+    background-color:rgb(171, 120, 25);
+}
+
+footer{
+    text-align: center;
+    font-weight: 200;
+}
+
+.one-thing{
+    margin-left: 10%;
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    height: 3rem;
+
+}
+
+.no-of-books, .sort-by{
+    font-weight: 200;
+}
+
+
+.another-thing{
+    display: flex;
+    justify-content: space-around;
+   
+}
+
+
+.filter{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.sort-by{
+    margin-right:0.7rem;
+}
+
+.common-btn{
+    color:black;
+    font-weight: 200;
+    border-radius: 1rem;
+    padding:0.5rem 0.8rem;
+    margin:0.3rem;
+    border: none;
+    outline:none;
+}
+
+.common-btn:hover{
+    background-color: rgb(209, 139, 8);
+    cursor:pointer;
+}
+
+.common-btn.selected {
+    background-color: rgb(209, 139, 8);
+}
+
+hr{
+    color: rgb(209, 139, 8);
+    width: 90%;
+    max-width: 80rem;
+    margin: 1rem auto;
+    background-color: rgb(209, 139, 8);
+}
+.no-of-books{
+    margin-left: 1rem;
+}
+
+.add-a-book{
+    background-color: white;
+    width: 90%;
+    max-width: 50rem;
+    height: 40rem;
+    border-radius: 1rem;
+    padding:2rem 2rem;
+    margin:1rem;
+}
+
+
+.outer-container{
+    margin-top:2rem;
+    margin-left: 10%;
+    
+}
+
+.back-btn{
+    font-weight: 100;
+    outline:none;
+    border:none;
+    background-color:rgb(196, 196, 164);
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: rgb(118, 112, 112);
+}
+
+.first-line{
+    display: flex;
+    flex-direction: row;
+    gap:3rem;
+
+    
+}
+
+.second-line{
+    display: flex;
+    flex-direction: row;
+    gap:3rem;
+    margin-top:0.7rem;
+
+}
+
+input[name="title"], input[name="author"], input[name="isbn"], input[name="date read"]{
+    background-color: rgb(223, 223, 196);
+    color:rgb(118, 112, 112);
+    outline:none;
+    border:none;
+    padding:0.2rem 0.8rem;
+    width:20rem;
+    height:2.5rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+
+}
+
+p{
+    color: rgb(118, 112, 112);
+}
+
+input[type="range"]{
+    width: 100%;
+    max-width: 40rem;
+    height:0.5rem;
+    color: #c8922a;
+}
+
+.note{
+    height:10rem;
+    width: 100%;
+    max-width: 40rem;
+    outline:rgb(209, 139, 8);
+    padding:0.8rem;
+    font-family: "Roboto", sans-serif;
+    border-radius: 0.8rem;
+}
+
+
+.add-to-library-btn{
+    padding:0.8rem 1.2rem;
+    border-radius: 0.5rem;
+    background-color: rgb(209, 139, 8);
+    cursor:pointer;
+    font-size: 0.9rem;
+    border:none;
+    margin-top:0.5rem;
+}
+
+
+.empty{
+    margin: 5rem auto;
+    text-align: center;
+    width: 100%;
+    max-width: 20rem;
+    height:25rem;
+}
+
+.books{
+    font-size: 4rem;
+}
+
+input[name="add your first book"]{
+    padding:0.8rem 1.2rem;
+    border-radius: 0.5rem;
+    background-color: rgb(209, 139, 8);
+    cursor:pointer;
+    font-size: 1rem;
+    outline:none;
+    border:none;
+}
+
+/* Book Grid */
+
+.book-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap:1.75rem;
+    margin: 2rem 5%;
+}
+
+
+.book-card{
+    display: flex;
+    flex-direction: column;
+    background: #FEFCF8;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(28, 26, 22, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    color:#1C1A16;
+    text-decoration: none;
+    height:32rem;
+}
+
+.book-card:hover{
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(28, 26, 22, 0.2);
+}
+
+.book-cover-wrap{
+    aspect-ratio: 2/3;
+    overflow: hidden;
+    background: #EDE3D0;
+    position:relative;
+}
+
+.book-cover{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.4s ease;
+}
+
+.book-cover-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e0e0e0;
+    background: linear-gradient(135deg, #EDE3D0 0%, #D4C5A9 100%);
+}
+
+.fallback-letter {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #757575;
+    font-weight: 700;
+    opacity: 0.6;
+}
+.fall-letter.large{
+    font-size: 7rem;
+}
+
+.book-info{
+    padding:1rem 1rem 1.2rem;
+    display: flex;
+    flex:1;
+    flex-direction: column;
+    gap:0.01rem;
+
+}
+
+.book-cover:hover{
+    transform: scale(1.04);
+}
+
+.book-title{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size:1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color:#1C1A16;
+
+}
+
+.book-author { 
+    font-size: 0.8rem; 
+    color: #8C8070; 
+}
+.book-rating { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.4rem; 
+    margin-top: 0.3rem; 
+}
+.rating-stars { 
+    display: flex; 
+    gap: 1px; 
+}
+.star { 
+    font-size: 0.7rem; 
+    color: #EDE3D0 
+}
+.star.filled { 
+    color: #e7a62f; 
+}
+.rating-num { 
+    font-size: 0.75rem; 
+    color:#8C8070;
+}
+.book-date { 
+    font-size: 0.75rem; 
+    color:#8C8070;
+    margin-top: auto; 
+    padding-top: 0.4rem; 
+}
+
+.common-btn:focus{
+    background-color: rgb(209, 139, 8);
+}
+
+.detail-container{
+    margin-left:10rem;
+    padding:1rem;
+}
+
+.detail{
+    background-color: white;
+    padding:2rem;
+    border-radius:1rem;
+    display: flex;
+    flex-direction: row;
+    gap:1rem;
+    margin:1rem;
+}
+
+
+.cover-img{
+    width:20rem;
+    height:25rem;
+    border-radius: 0.8rem;
+}
+
+.two-btn{
+    display: flex;
+    flex-direction: row;
+    gap:1rem;
+    margin-top:0.5rem;
+}
+
+input[value="Edit"], input[value="Delete"]{
+    padding:0.8rem 1.2rem;
+    border-radius: 0.5rem;
+    cursor:pointer;
+    font-size: 0.9rem;
+    border:none;
+    margin-top:0.5rem;
+}
+
+input[value="Edit"]{
+    background-color: #afa8a0;
+}
+
+input[value="Delete"]{
+    background-color: white;
+    color:#e7a62f;
+    border:1px solid #e7a62f;
+}
+
+.highlight-rating{
+    background-color: #e7a62f;
+    padding:0.5rem;
+    border-radius: 0.9rem;
+    margin-left:0.4rem;
+}
+
+.bdr1{
+    border-bottom:2px solid #e7a62f;
+    padding-bottom:1rem;
+}
+
+.bdr2{
+    border-bottom:2px solid #e7a62f;
+    padding-bottom:0.1rem;
+    padding-top:0.5rem;
+}
+
+.bdr3{
+    border-left:4px solid #e7a62f;
+    padding-left:0.8rem;
+}

@@ -1,0 +1,89 @@
+<%- include("partials/header.ejs") %>
+
+
+
+    <div class="main-container">
+
+        <div class="one-thing">
+            <h1>My Reading Journal</h1>
+        </div>
+
+        <div class="another-thing">
+            <div>
+                <p class="no-of-books">
+                    <%= books.length %> book<%= books.length===1 ? "" : "s" %> in your library
+                </p>
+            </div>
+            <form action="/" method="POST" class="filter">
+                <p class="sort-by">SORT BY</p>
+                <input type="submit" name="sortBy" value="Date Read" class="common-btn <%= sort === 'date' ? 'selected' : '' %>">
+                <input type="submit" name="sortBy" value="Rating" class="common-btn <%= sort === 'rating' ? 'selected' : '' %>">
+                <input type="submit" name="sortBy" value="Title" class="common-btn <%= sort === 'title' ? 'selected' : '' %>">
+            </form>
+        </div>
+
+
+        <% if(books.length===0){ %>
+            <form action="/add" method="GET" class="empty">
+                <div class="books">📚</div>
+                <h1>Your Library is empty</h1>
+                <p>Start by adding the first book you've read.</p>
+                <input type="submit" name="add your first book" value="Add your first book">
+            </form>
+
+
+            <%} else {%>
+                <div class="book-grid">
+                    <% for(let book of books) { %>
+                        <a href="/books/<%=book.id%>" class="book-card">
+                            <div class="book-cover-wrap">
+                                <% if(book.cover_url) { %>
+                                    <img src="<%=book.cover_url%>" alt="Cover of <%=book.title%>" class="book-cover"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                    <%} %>
+
+                                        <div class="book-cover-fallback"
+                                            style="<%=book.cover_url ? 'display:none' : '' %>">
+                                            <span class="fallback-letter">
+                                                <%= book.title.charAt(0)%>
+                                            </span>
+                                        </div>
+                            </div>
+                            <div class="book-info">
+                                <h2 class="book-title">
+                                    <%=book.title%>
+                                </h2>
+                                <p class="book-author">
+                                    <%=book.author%>
+                                </p>
+
+                                <% if(book.rating){ %>
+                                    <div class="book-rating">
+                                        <span class="rating-stars">
+                                            <% for(let i=1; i <=10; i++) {%>
+                                                <span class="star <%= i <= book.rating ? 'filled' : '' %>">★</span>
+                                                <%}%>
+                                        </span>
+                                        <span class="rating-num">
+                                            <%=book.rating%>/10
+                                        </span>
+                                    </div>
+                                    <%}%>
+                                        <% if(book.read_date){%>
+                                            <p class="book-date">Read <%=new
+                                                    Date(book.read_date).toLocaleDateString('en-US', {month:'long',
+                                                    year:'numeric' })%>
+                                            </p>
+                                            <%}%>
+                            </div>
+                        </a>
+                        <%}%>
+                </div>
+                <%}%>
+
+
+
+
+    </div>
+    <hr>
+<%- include("partials/footer.ejs")%>

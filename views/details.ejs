@@ -1,0 +1,58 @@
+<%- include("partials/header.ejs") %>
+
+
+
+    <div class="detail-container">
+        <form action="/" method="GET">
+            <button class="back-btn"> <img src="/assets/arrow.png" alt="back arrow"
+                    style="width: 2.5rem; height:2.6rem;"></button>
+        </form>
+        <div class="detail">
+            <div class="detail-box-1">
+                <img src="<%=cover_url%>" alt="<%= book.title%>" class="cover-img">
+                <div class="two-btn">
+                    <form action="/edit" method="POST">
+                        <input type="hidden" name="id" value="<%=book.id%>">
+                        <input type="submit" value="Edit">
+                    </form>
+                    <form action="/delete" method="POST">
+                        <input type="hidden" name="id" value="<%=book.id%>">
+                        <input type="submit" value="Delete">
+                    </form>
+                </div>
+                
+            </div>
+            <div class="detail-box-2">
+                <div class="bdr1">
+                    <h1>
+                        <%=book.title%>
+                    </h1>
+                    <p> by <i><%=book.author%></i> </p>
+                    <% for(let i=1; i<=10; i++){ %>
+                        <span class="star <%= i <= book.rating? " filled":"" %>">★</span>
+                    <%}%>
+                    <span class="highlight-rating"> <%= book.rating%>/10</span>
+                </div>
+                <div class="bdr2">
+                    <p class="book-date">READ ON <%=new Date(book.read_date).toLocaleDateString('en-US',
+                                {month:'long', year:'numeric' })%>
+                    </p>
+                    <p>ISBN <%=book.isbn%> </p>
+                </div>
+                <h2>My Notes</h2>
+                <div class="bdr3">
+                    <p> <%=book.notes%> </p>
+                </div>
+                
+                
+                        
+            </div>
+        </div>
+
+
+
+    </div>
+
+
+
+    <%- include("partials/footer.ejs")%>
